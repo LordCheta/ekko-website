@@ -271,5 +271,13 @@
 		height: 100%;
 		z-index: -1;
 		pointer-events: none;
+		/* The dots thin out at both ends, so one section's pattern never stops at a line. */
+		mask-image: linear-gradient(
+			to bottom,
+			transparent,
+			#000 var(--fade-top, 200px),
+			#000 calc(100% - 140px),
+			transparent
+		);
 	}
 </style>

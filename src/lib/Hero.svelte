@@ -102,6 +102,16 @@
 		min-height: min(780px, 94svh);
 		display: flex;
 		flex-direction: column;
+		--fade-top: 0px;
+	}
+	/* The rings run past the bottom of the hero, so fade them into the next section. */
+	.hero::after {
+		content: '';
+		position: absolute;
+		inset: auto 0 0;
+		height: 200px;
+		background: linear-gradient(to bottom, transparent, var(--paper));
+		pointer-events: none;
 	}
 	.hero > .wrap {
 		position: relative;

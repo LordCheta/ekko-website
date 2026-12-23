@@ -83,6 +83,28 @@ section {
 	isolation: isolate;
 	padding-block: clamp(56px, 8vw, 112px);
 }
+/* Fades from the color above (--from) by way of --via to this block's own --bg, over a strip with
+   no text in it, so words always sit on a solid color. The stops follow one smooth curve through
+   the three colors; mixing them two at a time would leave a visible band in the middle. */
+.blend {
+	--strip: clamp(170px, 23vw, 320px);
+	--via: color-mix(in oklab, var(--from), var(--bg));
+	padding-top: calc(var(--strip) + 8px);
+	scroll-margin-top: calc(var(--strip) * -0.65);
+	background: linear-gradient(
+			to bottom,
+			var(--from),
+			color-mix(in oklab, color-mix(in oklab, var(--from) 99.8%, var(--bg)), var(--via) 8.2%) 12.5%,
+			color-mix(in oklab, color-mix(in oklab, var(--from) 96.7%, var(--bg)), var(--via) 26.4%) 25%,
+			color-mix(in oklab, color-mix(in oklab, var(--from) 82.4%, var(--bg)), var(--via) 43.3%) 37.5%,
+			color-mix(in oklab, color-mix(in oklab, var(--from) 50%, var(--bg)), var(--via) 50%) 50%,
+			color-mix(in oklab, color-mix(in oklab, var(--from) 17.6%, var(--bg)), var(--via) 43.3%) 62.5%,
+			color-mix(in oklab, color-mix(in oklab, var(--from) 3.3%, var(--bg)), var(--via) 26.4%) 75%,
+			color-mix(in oklab, color-mix(in oklab, var(--from) 0.2%, var(--bg)), var(--via) 8.2%) 87.5%,
+			var(--bg)
+		)
+		top / 100% var(--strip) no-repeat var(--bg);
+}
 .lead {
 	font-size: 19px;
 }
