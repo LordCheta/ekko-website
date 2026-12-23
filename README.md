@@ -40,6 +40,6 @@ Connect the GitHub repo once under **Workers & Pages > Create > Import a reposit
 | Build command     | `npm run build`                                        |
 | Deploy command    | `npx wrangler deploy`                                  |
 
-After that, every push to `main` deploys. To deploy from your own machine instead, run `npx wrangler login` once, then `npm run deploy`.
+After that, every push to `main` deploys. If merges stop deploying, check that the **Cloudflare Workers and Pages** app on GitHub (Settings > Applications) still has access to this repo. To deploy from your own machine instead, run `npx wrangler login` once, then `npm run deploy`.
 
 When Ekko ships a release, update the statuses in `Roadmap.svelte`, plus the "Know this before you run it" section and install steps in `+page.svelte`.
