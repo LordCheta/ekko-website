@@ -4,8 +4,7 @@
 			version: 'v0.1',
 			name: 'Local history',
 			what: 'Save, list and restore copies on one computer.',
-			status: 'Works today',
-			now: true
+			status: 'Works today'
 		},
 		{
 			version: 'v0.2',
@@ -30,7 +29,7 @@
 
 <ol>
 	{#each releases as r (r.version)}
-		<li class={{ now: r.now }}>
+		<li>
 			<b>{r.version}</b>
 			<h3>{r.name}</h3>
 			<p>{r.what}</p>
@@ -51,25 +50,13 @@
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		border-radius: 24px;
+		background: linear-gradient(var(--flow, 270deg), var(--blend));
 		overflow: hidden;
 	}
 	li {
 		display: flex;
 		flex-direction: column;
 		padding: 28px clamp(18px, 2vw, 28px);
-		background: var(--mist);
-	}
-	li:nth-child(2) {
-		background: #ffa6c9;
-	}
-	li:nth-child(3) {
-		background: #ffc6dc;
-	}
-	li:nth-child(4) {
-		background: var(--blush);
-	}
-	li.now {
-		background: var(--teal);
 	}
 	b {
 		font-size: 30px;
@@ -87,6 +74,7 @@
 	}
 	@media (max-width: 560px) {
 		ol {
+			--flow: 0deg;
 			grid-template-columns: minmax(0, 1fr);
 		}
 		b {

@@ -16,7 +16,7 @@
 	let now = $state(Date.now());
 	let history = $state<Entry[]>([
 		{ id: 3, text: 'Meet by the north entrance at 6', at: Date.now() - 4 * MINUTE },
-		{ id: 2, text: '#0fbfb0', at: Date.now() - 38 * MINUTE },
+		{ id: 2, text: '#4cc7c1', at: Date.now() - 38 * MINUTE },
 		{ id: 1, text: 'ssh deploy@staging.example.com', at: Date.now() - 180 * MINUTE }
 	]);
 	let note = $state('Newest first. Restoring an entry puts it back on the clipboard.');
@@ -123,7 +123,7 @@
 		margin-top: 36px;
 	}
 	.desk {
-		background: var(--blush);
+		background: linear-gradient(135deg, var(--blush), #eeebfa 55%, var(--mist));
 		border-radius: 24px;
 		padding: clamp(18px, 2.4vw, 32px);
 	}
@@ -137,7 +137,7 @@
 		align-items: center;
 		gap: 14px;
 		padding-block: 12px;
-		border-bottom: 1.5px solid #ffbdd6;
+		border-bottom: 1.5px solid #d9c9ea;
 	}
 	.desk li span {
 		flex: 1;
@@ -170,7 +170,7 @@
 			sans-serif;
 	}
 	input::placeholder {
-		color: #56797c;
+		color: #567184;
 	}
 	.term {
 		display: flex;
@@ -210,7 +210,7 @@
 	}
 	@keyframes land {
 		from {
-			background: #0d777a;
+			background: #3d6f8c;
 		}
 	}
 	.log b {
@@ -218,7 +218,7 @@
 		text-align: right;
 	}
 	.log time {
-		color: #a9d3d0;
+		color: #b3cfe0;
 	}
 	.log span {
 		overflow: hidden;
@@ -231,7 +231,7 @@
 		border: 0;
 		border-radius: 10px;
 		background: none;
-		color: #ff9cc3;
+		color: var(--petal);
 		font:
 			600 15px 'Instrument Sans',
 			system-ui,
@@ -245,7 +245,7 @@
 	.note {
 		margin: 18px 0 0;
 		font-size: 15px;
-		color: #c5e6e3;
+		color: #cfe2ec;
 	}
 	@media (max-width: 860px) {
 		.demo {
