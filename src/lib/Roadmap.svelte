@@ -1,8 +1,8 @@
 <script lang="ts">
 	import Icon, { type IconName } from './Icon.svelte';
-	import { REPO } from './site';
+	import { RELEASES } from './site';
 
-	// `tag` links a shipped version to its GitHub release: notes, downloads and source.
+	// `tag` links a shipped version to its page in the releases repo.
 	const releases: {
 		version: string;
 		name: string;
@@ -53,7 +53,7 @@
 				<Icon name={r.icon} />
 				{r.status}
 				{#if r.tag}
-					<a href="{REPO}/releases/tag/{r.tag}">Release notes and downloads</a>
+					<a href="{RELEASES}/releases/tag/{r.tag}">Release notes</a>
 				{/if}
 			</p>
 		</li>

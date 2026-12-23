@@ -1,7 +1,7 @@
 <script lang="ts">
 	import EchoField from './EchoField.svelte';
 	import Icon from './Icon.svelte';
-	import { REPO } from './site';
+	import { RELEASES } from './site';
 
 	// Outermost first, so the smaller rings paint on top.
 	const rings = [
@@ -32,7 +32,7 @@
 			<a href="#try">Try it</a>
 			<a href="#roadmap">Roadmap</a>
 			<a href="#install">Install</a>
-			<a href={REPO}>GitHub <Icon name="external" /></a>
+			<a href={RELEASES}>GitHub <Icon name="external" /></a>
 		</nav>
 	</header>
 
@@ -90,7 +90,7 @@
 				href="#try">Try it here</a
 			>
 		</p>
-		<p class="small">Open source, written in Rust. Built for macOS and Linux.</p>
+		<p class="small">Free, and written in Rust. Built for macOS and Linux.</p>
 	</div>
 </div>
 

@@ -5,16 +5,16 @@
 	import Icon from '$lib/Icon.svelte';
 	import Hero from '$lib/Hero.svelte';
 	import Roadmap from '$lib/Roadmap.svelte';
-	import { REPO } from '$lib/site';
+	import { downloads, RELEASES, VERSION } from '$lib/site';
 
-	const installCommand = `cargo install \\\n  --git ${REPO} \\\n  ekkod ekko-cli`;
+	const installCommand = 'curl -fsSL https://ekko-website.chxta.workers.dev/install.sh | sh';
 </script>
 
 <svelte:head>
 	<title>Ekko clipboard history</title>
 	<meta
 		name="description"
-		content="Ekko is a small open-source clipboard tool written in Rust. It remembers the text you copy, so you can bring it back from the command line."
+		content="Ekko is a small clipboard tool written in Rust. It remembers the text you copy, so you can bring it back from the command line."
 	/>
 	<meta property="og:title" content="Ekko" />
 	<meta property="og:description" content="Everything you copied, one command away." />
@@ -104,11 +104,22 @@
 			<div>
 				<h2>Install it, start it, copy something</h2>
 				<p class="lead">
-					You need <a href="https://rustup.rs">Rust</a> installed. The first build takes a minute or so.
+					One command sets it up on macOS or Linux. Or download {VERSION} and put both programs on your
+					PATH yourself.
+				</p>
+				<ul class="downloads">
+					{#each downloads as { label, file } (file)}
+						<li><a href={file} download><Icon name="down" /> {label}</a></li>
+					{/each}
+				</ul>
+				<p class="small">
+					Downloaded with a browser on a Mac? Run
+					<code>xattr -d com.apple.quarantine ekkod ekko</code> first, because Apple hasn’t checked these
+					programs. The install command doesn’t need it.
 				</p>
 			</div>
 			<div>
-				<h3>Build it from source</h3>
+				<h3>Install Ekko</h3>
 				<CodeBlock code={installCommand} />
 				<h3>Start the daemon</h3>
 				<CodeBlock code="ekkod &" />
@@ -128,9 +139,7 @@
 	<div class="wrap">
 		<span class="logo">ekko</span>
 		<p>
-			<a href={REPO}>Source code</a><a href="{REPO}/blob/main/docs/ARCHITECTURE.md"
-				>How it’s designed</a
-			><a href="{REPO}/issues">Report a problem</a>
+			<a href="{RELEASES}/releases">All releases</a><a href="{RELEASES}/issues">Report a problem</a>
 		</p>
 		<p>MIT licensed. Made by <a href="https://portfolio.chxta.workers.dev/">Cheta</a>.</p>
 	</div>
@@ -180,8 +189,21 @@
 	.install h3 {
 		font-size: 17px;
 	}
-	.install .lead a {
+	.downloads {
+		list-style: none;
+		margin: 0 0 24px;
+		padding: 0;
+	}
+	.downloads a {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
 		color: var(--pink-300);
+		font-weight: 600;
+	}
+	.install .small {
+		color: var(--pink-200);
 	}
 	footer {
 		background: var(--signal);

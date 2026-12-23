@@ -7,3 +7,6 @@ build/
 .claude/
 .wrangler/
 .dev.vars*
+
+# Copied from the releases repo by scripts/fetch-downloads.mjs
+/static/downloads/
