@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EchoField from './EchoField.svelte';
 	import { REPO } from './site';
 
 	// Outermost first, so the smaller rings paint on top.
@@ -9,9 +10,21 @@
 		{ fill: 'var(--pink-400)', scale: 1.7 },
 		{ fill: 'var(--pink)', scale: 1.28 }
 	];
+	const ringElements: SVGGElement[] = [];
+
+	// Each ring swells as the echo passes under it, before the echo reaches the dots.
+	function swell(speed: number) {
+		rings.forEach(({ scale }, i) =>
+			ringElements[i]?.animate(
+				[{ transform: 'scale(1)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }],
+				{ duration: 700, delay: ((100 * scale) / speed) * 1000, easing: 'ease-in-out' }
+			)
+		);
+	}
 </script>
 
 <div class="hero">
+	<EchoField dot="--ink" hot="--pink-400" every={4.5} from=".echo" onecho={swell} />
 	<header class="wrap">
 		<a class="logo" href="#top" id="top">ekko</a>
 		<nav aria-label="Main">
@@ -35,7 +48,12 @@
 			>
 		</defs>
 		{#each rings as { fill, scale }, i (fill)}
-			<g class="ring" {fill} style:animation-delay="{(rings.length - 1 - i) * 0.1}s">
+			<g
+				class="ring"
+				bind:this={ringElements[i]}
+				{fill}
+				style:animation-delay="{(rings.length - 1 - i) * 0.1}s"
+			>
 				<use href="#board" transform="scale({scale})" />
 			</g>
 		{/each}
@@ -76,6 +94,7 @@
 <style>
 	.hero {
 		position: relative;
+		isolation: isolate;
 		overflow: hidden;
 		min-height: min(780px, 94svh);
 		display: flex;
