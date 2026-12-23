@@ -2,6 +2,7 @@
 	import CodeBlock from '$lib/CodeBlock.svelte';
 	import Demo from '$lib/Demo.svelte';
 	import EchoField from '$lib/EchoField.svelte';
+	import Icon from '$lib/Icon.svelte';
 	import Hero from '$lib/Hero.svelte';
 	import Roadmap from '$lib/Roadmap.svelte';
 	import { REPO } from '$lib/site';
@@ -78,9 +79,9 @@
 			<h2>Know this before you run it</h2>
 			<div>
 				<p>
-					<strong>Passwords are saved too.</strong> Ekko can’t yet tell a password manager’s copy
-					from any other text, and the history file isn’t encrypted. Stop <code>ekkod</code> while you
-					handle secrets.
+					<strong><Icon name="warning" /> Passwords are saved too.</strong> Ekko can’t yet tell a
+					password manager’s copy from any other text, and the history file isn’t encrypted. Stop
+					<code>ekkod</code> while you handle secrets.
 				</p>
 				<p>
 					<strong>It only handles text.</strong> Images and files are ignored, and Windows isn’t supported
@@ -131,7 +132,7 @@
 				>How it’s designed</a
 			><a href="{REPO}/issues">Report a problem</a>
 		</p>
-		<p>MIT licensed. Made by <a href="https://github.com/LordCheta">Cheta</a>.</p>
+		<p>MIT licensed. Made by <a href="https://portfolio.chxta.workers.dev/">Cheta</a>.</p>
 	</div>
 </footer>
 

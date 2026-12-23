@@ -18,15 +18,17 @@ npm run dev
 
 ## Where things are
 
-| Path                       | What it holds                                   |
-| -------------------------- | ----------------------------------------------- |
-| `src/routes/+page.svelte`  | The page and most of its copy                   |
-| `src/lib/Hero.svelte`      | Navigation, headline and the clipboard artwork  |
-| `src/lib/EchoField.svelte` | Animated dot background: echoes and cursor glow |
-| `src/lib/Demo.svelte`      | The interactive history demo                    |
-| `src/lib/Roadmap.svelte`   | Release list and statuses                       |
-| `src/lib/CodeBlock.svelte` | Commands with a copy button                     |
-| `src/app.css`              | Color palette, type and shared styles           |
+| Path                       | What it holds                                                   |
+| -------------------------- | --------------------------------------------------------------- |
+| `src/routes/+page.svelte`  | The page and most of its copy                                   |
+| `src/lib/Hero.svelte`      | Navigation, headline and the clipboard artwork                  |
+| `src/lib/EchoField.svelte` | Animated dot background: echoes and cursor glow                 |
+| `src/lib/Icon.svelte`      | Icons, which are characters in the Allo font                    |
+| `src/lib/fonts/`           | Allo, trimmed to what the site uses by `scripts/subset-allo.sh` |
+| `src/lib/Demo.svelte`      | The interactive history demo                                    |
+| `src/lib/Roadmap.svelte`   | Release list and statuses                                       |
+| `src/lib/CodeBlock.svelte` | Commands with a copy button                                     |
+| `src/app.css`              | Color palette, type and shared styles                           |
 
 ## Deploy
 
