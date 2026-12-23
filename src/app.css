@@ -1,10 +1,18 @@
 :root {
 	color-scheme: light;
-	--pink: #ff5c9c;
-	--blush: #ffe3ee;
-	--teal: #0fbfb0;
-	--mist: #d3f5f1;
-	--deep: #053a3f;
+	/* One ramp from pink to teal. Mixed directly the two go gray, so they meet through lilac and blue. */
+	--pink: #f787b7;
+	--orchid: #e79fd3;
+	--lilac: #cbade6;
+	--sky: #a6bdea;
+	--aqua: #7dcbdd;
+	--teal: #4cc7c1;
+	--blend: var(--pink), var(--orchid), var(--lilac), var(--sky), var(--aqua), var(--teal);
+	--blush: #fdeaf4;
+	--mist: #e2f5f6;
+	--deep: #12303f;
+	--panel: #1f4658;
+	--petal: #ffa9cf;
 	--display: Unbounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
 	--mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
 }

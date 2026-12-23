@@ -23,7 +23,7 @@
 		margin-bottom: 26px;
 		padding: 8px 8px 8px 20px;
 		border-radius: 16px;
-		background: #0b4d52;
+		background: var(--panel);
 	}
 	pre {
 		flex: 1;

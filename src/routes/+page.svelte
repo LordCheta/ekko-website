@@ -133,7 +133,7 @@
 
 <style>
 	.how {
-		background: var(--teal);
+		background: linear-gradient(120deg, var(--teal), var(--aqua) 50%, var(--sky));
 	}
 	.pair {
 		display: grid;
@@ -161,7 +161,7 @@
 	}
 
 	.know {
-		background: var(--blush);
+		background: linear-gradient(100deg, #e9eefb, var(--blush));
 		padding-block: clamp(44px, 6vw, 80px);
 	}
 	.install {
@@ -176,10 +176,10 @@
 		font-size: 17px;
 	}
 	.install .lead a {
-		color: #ff9cc3;
+		color: var(--petal);
 	}
 	footer {
-		background: var(--pink);
+		background: linear-gradient(90deg, var(--blend));
 		padding-block: 36px;
 	}
 	footer .wrap {
