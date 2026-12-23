@@ -91,19 +91,28 @@ section {
 	--via: color-mix(in oklab, var(--from), var(--bg));
 	padding-top: calc(var(--strip) + 8px);
 	scroll-margin-top: calc(var(--strip) * -0.65);
+	/* One gradient for the whole block, overlapping the one above by a pixel: a separate solid
+	   color would peek out as a thin line when the block starts partway through a pixel. */
+	margin-top: -1px;
 	background: linear-gradient(
-			to bottom,
-			var(--from),
-			color-mix(in oklab, color-mix(in oklab, var(--from) 99.8%, var(--bg)), var(--via) 8.2%) 12.5%,
-			color-mix(in oklab, color-mix(in oklab, var(--from) 96.7%, var(--bg)), var(--via) 26.4%) 25%,
-			color-mix(in oklab, color-mix(in oklab, var(--from) 82.4%, var(--bg)), var(--via) 43.3%) 37.5%,
-			color-mix(in oklab, color-mix(in oklab, var(--from) 50%, var(--bg)), var(--via) 50%) 50%,
-			color-mix(in oklab, color-mix(in oklab, var(--from) 17.6%, var(--bg)), var(--via) 43.3%) 62.5%,
-			color-mix(in oklab, color-mix(in oklab, var(--from) 3.3%, var(--bg)), var(--via) 26.4%) 75%,
-			color-mix(in oklab, color-mix(in oklab, var(--from) 0.2%, var(--bg)), var(--via) 8.2%) 87.5%,
-			var(--bg)
-		)
-		top / 100% var(--strip) no-repeat var(--bg);
+		to bottom,
+		var(--from) 1px,
+		color-mix(in oklab, color-mix(in oklab, var(--from) 99.8%, var(--bg)), var(--via) 8.2%)
+			calc(var(--strip) * 0.125),
+		color-mix(in oklab, color-mix(in oklab, var(--from) 96.7%, var(--bg)), var(--via) 26.4%)
+			calc(var(--strip) * 0.25),
+		color-mix(in oklab, color-mix(in oklab, var(--from) 82.4%, var(--bg)), var(--via) 43.3%)
+			calc(var(--strip) * 0.375),
+		color-mix(in oklab, color-mix(in oklab, var(--from) 50%, var(--bg)), var(--via) 50%)
+			calc(var(--strip) * 0.5),
+		color-mix(in oklab, color-mix(in oklab, var(--from) 17.6%, var(--bg)), var(--via) 43.3%)
+			calc(var(--strip) * 0.625),
+		color-mix(in oklab, color-mix(in oklab, var(--from) 3.3%, var(--bg)), var(--via) 26.4%)
+			calc(var(--strip) * 0.75),
+		color-mix(in oklab, color-mix(in oklab, var(--from) 0.2%, var(--bg)), var(--via) 8.2%)
+			calc(var(--strip) * 0.875),
+		var(--bg) var(--strip)
+	);
 }
 .lead {
 	font-size: 19px;
