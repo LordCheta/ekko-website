@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import Icon from './Icon.svelte';
 	import { toClipboard } from './clipboard';
 
 	// Mirrors ekkod: newest first, repeats of the current clipboard are ignored,
@@ -106,7 +107,7 @@
 					<time>{age(entry.at)}</time>
 					<span>{entry.text}</span>
 					<button aria-label="Restore entry {entry.id}" onclick={() => restore(entry)}
-						>Restore</button
+						><Icon name="restore" /> Restore</button
 					>
 				</li>
 			{/each}
@@ -164,10 +165,7 @@
 		border-radius: 14px;
 		background: #fff;
 		color: var(--ink);
-		font:
-			16px 'Instrument Sans',
-			system-ui,
-			sans-serif;
+		font: 16px var(--sans);
 	}
 	input::placeholder {
 		color: var(--muted);
@@ -232,10 +230,7 @@
 		border-radius: 10px;
 		background: none;
 		color: var(--pink-300);
-		font:
-			600 15px 'Instrument Sans',
-			system-ui,
-			sans-serif;
+		font: 600 15px var(--sans);
 		cursor: pointer;
 	}
 	.log button:hover {

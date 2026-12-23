@@ -1,3 +1,10 @@
+/* Allo by Josh Puckett (SIL Open Font License), trimmed by scripts/subset-allo.sh */
+@font-face {
+	font-family: Allo;
+	src: url('$lib/fonts/allo.woff2') format('woff2');
+	font-weight: 400 900;
+	font-display: swap;
+}
 :root {
 	color-scheme: light;
 	/* Pink is Ekko's own color; its tints carry the surfaces and the echo */
@@ -13,7 +20,7 @@
 	--muted: #85566b;
 	--ink-800: #472a3a;
 	--ink: #2b1320;
-	--display: Unbounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
+	--sans: Allo, system-ui, sans-serif;
 	--mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
 }
 * {
@@ -27,10 +34,7 @@ body {
 	margin: 0;
 	background: var(--paper);
 	color: var(--ink);
-	font:
-		17px/1.55 'Instrument Sans',
-		system-ui,
-		sans-serif;
+	font: 17px/1.55 var(--sans);
 	overflow-x: clip;
 }
 .wrap {
@@ -42,19 +46,17 @@ h2,
 .logo,
 dt,
 .road b {
-	font-family: var(--display);
-	font-weight: 700;
-	letter-spacing: -0.03em;
+	font-weight: 800;
 }
 h1 {
-	font-size: clamp(33px, 4.2vw, 58px);
-	line-height: 1.08;
+	font-size: clamp(42px, 5.4vw, 76px);
+	line-height: 1.02;
 	margin: 0 0 22px;
 	text-wrap: balance;
 }
 h2 {
-	font-size: clamp(27px, 3.4vw, 44px);
-	line-height: 1.12;
+	font-size: clamp(33px, 4.2vw, 56px);
+	line-height: 1.06;
 	margin: 0 0 18px;
 	max-width: 20ch;
 	text-wrap: balance;
@@ -108,16 +110,14 @@ section {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
+	gap: 8px;
 	min-height: 48px;
 	padding: 0 24px;
 	border: 2px solid var(--pink);
 	border-radius: 14px;
 	background: var(--pink);
 	color: #fff;
-	font:
-		600 16px 'Instrument Sans',
-		system-ui,
-		sans-serif;
+	font: 600 16px var(--sans);
 	text-decoration: none;
 	cursor: pointer;
 	transition: transform 0.15s;
@@ -131,7 +131,7 @@ section {
 	color: var(--ink);
 }
 .logo {
-	font-size: 27px;
+	font-size: 34px;
 	text-decoration: none;
 }
 .split {
