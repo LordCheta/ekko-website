@@ -5,6 +5,13 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 export default {
 	preprocess: vitePreprocess(),
 	kit: {
+		prerender: {
+			handleHttpError: ({ path, message }) => {
+				// Local builds can lack the downloads; scripts/fetch-downloads.mjs stops Cloudflare's.
+				if (path.startsWith('/downloads/')) console.warn(message);
+				else throw new Error(message);
+			}
+		},
 		adapter: adapter(),
 		// Styles ship inside the page, so it can never load without them.
 		inlineStyleThreshold: 20_000,
