@@ -16,8 +16,7 @@
 			name: 'Local history',
 			what: 'Save, list and restore copies on one computer.',
 			status: 'Works today',
-			icon: 'check',
-			tag: 'v0.1.0'
+			icon: 'check'
 		},
 		{
 			version: 'v0.2',
