@@ -29,10 +29,17 @@ npm run dev
 
 ## Deploy
 
-Any static host can serve `build/`. If the site lives under a sub-path, as project sites on GitHub Pages do, set it at build time:
+The site runs on Cloudflare as static assets (`wrangler.jsonc`), with response headers set in `static/_headers`.
 
-```bash
-BASE_PATH=/ekko-website npm run build
-```
+Connect the GitHub repo once under **Workers & Pages > Create > Import a repository** in the Cloudflare dashboard:
+
+| Setting           | Value                                                  |
+| ----------------- | ------------------------------------------------------ |
+| Project name      | `ekko-website` (must match `name` in `wrangler.jsonc`) |
+| Production branch | `main`                                                 |
+| Build command     | `npm run build`                                        |
+| Deploy command    | `npx wrangler deploy`                                  |
+
+After that, every push to `main` deploys. To deploy from your own machine instead, run `npx wrangler login` once, then `npm run deploy`.
 
 When Ekko ships a release, update the statuses in `Roadmap.svelte`, plus the "Know this before you run it" section and install steps in `+page.svelte`.
