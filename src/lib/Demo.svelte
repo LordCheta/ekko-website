@@ -16,7 +16,7 @@
 	let now = $state(Date.now());
 	let history = $state<Entry[]>([
 		{ id: 3, text: 'Meet by the north entrance at 6', at: Date.now() - 4 * MINUTE },
-		{ id: 2, text: '#3a4fd1', at: Date.now() - 38 * MINUTE },
+		{ id: 2, text: '#d6246e', at: Date.now() - 38 * MINUTE },
 		{ id: 1, text: 'ssh deploy@staging.example.com', at: Date.now() - 180 * MINUTE }
 	]);
 	let note = $state('Newest first. Restoring an entry puts it back on the clipboard.');
@@ -123,7 +123,7 @@
 		margin-top: 36px;
 	}
 	.desk {
-		background: var(--stone);
+		background: var(--pink-100);
 		border-radius: 24px;
 		padding: clamp(18px, 2.4vw, 32px);
 	}
@@ -137,7 +137,7 @@
 		align-items: center;
 		gap: 14px;
 		padding-block: 12px;
-		border-bottom: 1.5px solid var(--stone-300);
+		border-bottom: 1.5px solid var(--pink-300);
 	}
 	.desk li span {
 		flex: 1;
@@ -160,36 +160,36 @@
 		flex: 1;
 		min-height: 48px;
 		padding: 0 14px;
-		border: 2px solid var(--graphite);
+		border: 2px solid var(--ink);
 		border-radius: 14px;
 		background: #fff;
-		color: var(--graphite);
+		color: var(--ink);
 		font:
 			16px 'Instrument Sans',
 			system-ui,
 			sans-serif;
 	}
 	input::placeholder {
-		color: var(--stone-600);
+		color: var(--muted);
 	}
 	.term {
 		display: flex;
 		flex-direction: column;
-		background: var(--graphite);
+		background: var(--ink);
 		color: #fff;
 		border-radius: 24px;
 		padding: clamp(18px, 2.4vw, 32px);
 		min-height: 440px;
 	}
 	.term :focus-visible {
-		outline-color: var(--indigo-300);
+		outline-color: var(--pink-300);
 	}
 	.cmd {
 		font: 600 17px var(--mono);
 	}
 	.cmd::before {
 		content: '$ ';
-		color: var(--coral);
+		color: var(--signal);
 	}
 	.log {
 		list-style: none;
@@ -210,15 +210,15 @@
 	}
 	@keyframes land {
 		from {
-			background: var(--graphite-800);
+			background: var(--ink-800);
 		}
 	}
 	.log b {
-		color: var(--indigo-300);
+		color: var(--signal);
 		text-align: right;
 	}
 	.log time {
-		color: var(--stone-300);
+		color: var(--pink-300);
 	}
 	.log span {
 		overflow: hidden;
@@ -231,7 +231,7 @@
 		border: 0;
 		border-radius: 10px;
 		background: none;
-		color: var(--coral-300);
+		color: var(--pink-300);
 		font:
 			600 15px 'Instrument Sans',
 			system-ui,
@@ -239,13 +239,13 @@
 		cursor: pointer;
 	}
 	.log button:hover {
-		background: var(--coral);
-		color: var(--graphite);
+		background: var(--signal);
+		color: var(--ink);
 	}
 	.note {
 		margin: 18px 0 0;
 		font-size: 15px;
-		color: var(--stone);
+		color: var(--pink-200);
 	}
 	@media (max-width: 860px) {
 		.demo {

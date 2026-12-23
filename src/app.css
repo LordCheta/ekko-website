@@ -1,24 +1,18 @@
 :root {
 	color-scheme: light;
-	/* Neutrals: canvas, surface, ink */
-	--paper: #f3f1ec;
-	--stone-100: #efebe2;
-	--stone: #dad6cd;
-	--stone-300: #c1bdb5;
-	--stone-600: #6f6b63;
-	--graphite-800: #3b3a38;
-	--graphite: #1f1e1c;
-	/* Primary, and the tints its echo fades through */
-	--indigo-100: #e4ebfe;
-	--indigo-200: #c9d6fe;
-	--indigo-300: #a5bbff;
-	--indigo-400: #7e9aff;
-	--indigo: #3a4fd1;
-	/* Accent, warning, success */
-	--coral-300: #ffa28c;
-	--coral: #e2664b;
-	--amber-100: #ffe7c7;
-	--sage-300: #aec6ab;
+	/* Pink is Ekko's own color; its tints carry the surfaces and the echo */
+	--paper: #fff6f9;
+	--pink-100: #ffe5ee;
+	--pink-200: #ffcbdd;
+	--pink-300: #ffa6c6;
+	--pink-400: #f777a9;
+	--pink: #d6246e;
+	/* Signal, the exact cheta-bc brand color. Never text on light backgrounds, per its own rules. */
+	--signal: #3ddc97;
+	/* Ink is a deep plum, so dark areas stay in the pink family */
+	--muted: #85566b;
+	--ink-800: #472a3a;
+	--ink: #2b1320;
 	--display: Unbounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
 	--mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
 }
@@ -32,7 +26,7 @@ html {
 body {
 	margin: 0;
 	background: var(--paper);
-	color: var(--graphite);
+	color: var(--ink);
 	font:
 		17px/1.55 'Instrument Sans',
 		system-ui,
@@ -92,7 +86,7 @@ section {
 	font-size: 15px;
 }
 :focus-visible {
-	outline: 3px solid var(--graphite);
+	outline: 3px solid var(--ink);
 	outline-offset: 3px;
 	border-radius: 6px;
 }
@@ -114,9 +108,9 @@ section {
 	justify-content: center;
 	min-height: 48px;
 	padding: 0 24px;
-	border: 2px solid var(--indigo);
+	border: 2px solid var(--pink);
 	border-radius: 14px;
-	background: var(--indigo);
+	background: var(--pink);
 	color: #fff;
 	font:
 		600 16px 'Instrument Sans',
@@ -130,9 +124,9 @@ section {
 	transform: translateY(-2px);
 }
 .ghost {
-	border-color: var(--graphite);
+	border-color: var(--ink);
 	background: transparent;
-	color: var(--graphite);
+	color: var(--ink);
 }
 .logo {
 	font-size: 27px;

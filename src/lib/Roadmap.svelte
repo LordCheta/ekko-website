@@ -56,17 +56,17 @@
 		display: flex;
 		flex-direction: column;
 		padding: 28px clamp(18px, 2vw, 28px);
-		background: var(--stone);
+		background: var(--pink-200);
 	}
 	/* Color follows status: shipped, next, then planned. */
 	li:nth-child(1) {
-		background: var(--sage-300);
+		background: var(--signal);
 	}
 	li:nth-child(2) {
-		background: var(--indigo-200);
+		background: var(--pink-300);
 	}
 	li:nth-child(4) {
-		background: var(--stone-100);
+		background: var(--pink-100);
 	}
 	b {
 		font-size: 30px;
