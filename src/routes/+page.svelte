@@ -133,7 +133,7 @@
 
 <style>
 	.how {
-		background: var(--indigo);
+		background: var(--pink);
 		color: #fff;
 	}
 	.pair {
@@ -162,24 +162,24 @@
 	}
 
 	.know {
-		background: var(--amber-100);
+		background: var(--pink-100);
 		padding-block: clamp(44px, 6vw, 80px);
 	}
 	.install {
-		background: var(--graphite);
+		background: var(--ink);
 		color: #fff;
 	}
 	.install :global(:focus-visible) {
-		outline-color: var(--indigo-300);
+		outline-color: var(--pink-300);
 	}
 	.install h3 {
 		font-size: 17px;
 	}
 	.install .lead a {
-		color: var(--coral-300);
+		color: var(--pink-300);
 	}
 	footer {
-		background: var(--stone);
+		background: var(--signal);
 		padding-block: 36px;
 	}
 	footer .wrap {
