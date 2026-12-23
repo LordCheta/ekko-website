@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from './Icon.svelte';
 	import { toClipboard } from './clipboard';
 
 	let { code }: { code: string } = $props();
@@ -12,7 +13,10 @@
 
 <div class="code">
 	<pre><code>{code}</code></pre>
-	<button type="button" onclick={copy}>{label}</button>
+	<button type="button" onclick={copy}>
+		{#if label === 'Copied'}<Icon name="check" />{/if}
+		{label}
+	</button>
 </div>
 
 <style>
@@ -40,16 +44,13 @@
 	}
 	.code button {
 		flex: none;
-		min-width: 84px;
+		min-width: 96px;
 		min-height: 44px;
 		border: 0;
 		border-radius: 10px;
 		background: var(--signal);
 		color: var(--ink);
-		font:
-			600 15px 'Instrument Sans',
-			system-ui,
-			sans-serif;
+		font: 600 15px var(--sans);
 		cursor: pointer;
 	}
 </style>

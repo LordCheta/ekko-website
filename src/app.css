@@ -1,3 +1,10 @@
+/* Allo by Josh Puckett (SIL Open Font License), trimmed by scripts/subset-allo.sh */
+@font-face {
+	font-family: Allo;
+	src: url('$lib/fonts/allo.woff2') format('woff2');
+	font-weight: 400 900;
+	font-display: swap;
+}
 :root {
 	color-scheme: light;
 	/* Pink is Ekko's own color; its tints carry the surfaces and the echo */
@@ -13,7 +20,7 @@
 	--muted: #85566b;
 	--ink-800: #472a3a;
 	--ink: #2b1320;
-	--display: Unbounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
+	--sans: Allo, system-ui, sans-serif;
 	--mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
 }
 * {
@@ -27,10 +34,7 @@ body {
 	margin: 0;
 	background: var(--paper);
 	color: var(--ink);
-	font:
-		17px/1.55 'Instrument Sans',
-		system-ui,
-		sans-serif;
+	font: 17px/1.55 var(--sans);
 	overflow-x: clip;
 }
 .wrap {
@@ -42,19 +46,17 @@ h2,
 .logo,
 dt,
 .road b {
-	font-family: var(--display);
-	font-weight: 700;
-	letter-spacing: -0.03em;
+	font-weight: 800;
 }
 h1 {
-	font-size: clamp(33px, 4.2vw, 58px);
-	line-height: 1.08;
+	font-size: clamp(42px, 5.4vw, 76px);
+	line-height: 1.02;
 	margin: 0 0 22px;
 	text-wrap: balance;
 }
 h2 {
-	font-size: clamp(27px, 3.4vw, 44px);
-	line-height: 1.12;
+	font-size: clamp(33px, 4.2vw, 56px);
+	line-height: 1.06;
 	margin: 0 0 18px;
 	max-width: 20ch;
 	text-wrap: balance;
@@ -80,6 +82,37 @@ section {
 	position: relative;
 	isolation: isolate;
 	padding-block: clamp(56px, 8vw, 112px);
+}
+/* Fades from the color above (--from) by way of --via to this block's own --bg, over a strip with
+   no text in it, so words always sit on a solid color. The stops follow one smooth curve through
+   the three colors; mixing them two at a time would leave a visible band in the middle. */
+.blend {
+	--strip: clamp(170px, 23vw, 320px);
+	--via: color-mix(in oklab, var(--from), var(--bg));
+	padding-top: calc(var(--strip) + 8px);
+	scroll-margin-top: calc(var(--strip) * -0.65);
+	/* One gradient for the whole block, overlapping the one above by a pixel: a separate solid
+	   color would peek out as a thin line when the block starts partway through a pixel. */
+	margin-top: -1px;
+	background: linear-gradient(
+		to bottom,
+		var(--from) 1px,
+		color-mix(in oklab, color-mix(in oklab, var(--from) 99.8%, var(--bg)), var(--via) 8.2%)
+			calc(var(--strip) * 0.125),
+		color-mix(in oklab, color-mix(in oklab, var(--from) 96.7%, var(--bg)), var(--via) 26.4%)
+			calc(var(--strip) * 0.25),
+		color-mix(in oklab, color-mix(in oklab, var(--from) 82.4%, var(--bg)), var(--via) 43.3%)
+			calc(var(--strip) * 0.375),
+		color-mix(in oklab, color-mix(in oklab, var(--from) 50%, var(--bg)), var(--via) 50%)
+			calc(var(--strip) * 0.5),
+		color-mix(in oklab, color-mix(in oklab, var(--from) 17.6%, var(--bg)), var(--via) 43.3%)
+			calc(var(--strip) * 0.625),
+		color-mix(in oklab, color-mix(in oklab, var(--from) 3.3%, var(--bg)), var(--via) 26.4%)
+			calc(var(--strip) * 0.75),
+		color-mix(in oklab, color-mix(in oklab, var(--from) 0.2%, var(--bg)), var(--via) 8.2%)
+			calc(var(--strip) * 0.875),
+		var(--bg) var(--strip)
+	);
 }
 .lead {
 	font-size: 19px;
@@ -108,16 +141,14 @@ section {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
+	gap: 8px;
 	min-height: 48px;
 	padding: 0 24px;
 	border: 2px solid var(--pink);
 	border-radius: 14px;
 	background: var(--pink);
 	color: #fff;
-	font:
-		600 16px 'Instrument Sans',
-		system-ui,
-		sans-serif;
+	font: 600 16px var(--sans);
 	text-decoration: none;
 	cursor: pointer;
 	transition: transform 0.15s;
@@ -131,7 +162,7 @@ section {
 	color: var(--ink);
 }
 .logo {
-	font-size: 27px;
+	font-size: 34px;
 	text-decoration: none;
 }
 .split {

@@ -1,28 +1,43 @@
 <script lang="ts">
-	const releases = [
+	import Icon, { type IconName } from './Icon.svelte';
+	import { REPO } from './site';
+
+	// `tag` links a shipped version to its GitHub release: notes, downloads and source.
+	const releases: {
+		version: string;
+		name: string;
+		what: string;
+		status: string;
+		icon: IconName;
+		tag?: string;
+	}[] = [
 		{
 			version: 'v0.1',
 			name: 'Local history',
 			what: 'Save, list and restore copies on one computer.',
-			status: 'Works today'
+			status: 'Works today',
+			icon: 'check'
 		},
 		{
 			version: 'v0.2',
 			name: 'Live sync',
 			what: 'Copy on one computer, paste on another, through a server you host.',
-			status: 'Up next'
+			status: 'Up next',
+			icon: 'next'
 		},
 		{
 			version: 'v0.3',
 			name: 'Private by design',
 			what: 'End-to-end encryption, device pairing and careful conflict handling.',
-			status: 'Planned'
+			status: 'Planned',
+			icon: 'planned'
 		},
 		{
 			version: 'v0.4',
 			name: 'Phones',
 			what: 'Apps for iPhone and Android, built on the same Rust core.',
-			status: 'Planned'
+			status: 'Planned',
+			icon: 'planned'
 		}
 	];
 </script>
@@ -33,16 +48,18 @@
 			<b>{r.version}</b>
 			<h3>{r.name}</h3>
 			<p>{r.what}</p>
-			<span>{r.status}</span>
+			<p class="status">
+				<Icon name={r.icon} />
+				{r.status}
+				{#if r.tag}
+					<a href="{REPO}/releases/tag/{r.tag}">Release notes and downloads</a>
+				{/if}
+			</p>
 		</li>
 	{/each}
 </ol>
 
 <style>
-	b {
-		font-family: var(--display);
-		letter-spacing: -0.03em;
-	}
 	ol {
 		list-style: none;
 		margin: 40px 0 0;
@@ -72,10 +89,15 @@
 		font-size: 30px;
 		margin-bottom: 40px;
 	}
-	span {
-		margin-top: auto;
+	.status {
+		margin: auto 0 0;
 		font-weight: 600;
 		font-size: 15px;
+	}
+	.status a {
+		display: block;
+		margin-top: 6px;
+		color: inherit;
 	}
 	@media (max-width: 860px) {
 		ol {

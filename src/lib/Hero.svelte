@@ -1,5 +1,6 @@
 <script lang="ts">
 	import EchoField from './EchoField.svelte';
+	import Icon from './Icon.svelte';
 	import { REPO } from './site';
 
 	// Outermost first, so the smaller rings paint on top.
@@ -31,7 +32,7 @@
 			<a href="#try">Try it</a>
 			<a href="#roadmap">Roadmap</a>
 			<a href="#install">Install</a>
-			<a href={REPO}>GitHub</a>
+			<a href={REPO}>GitHub <Icon name="external" /></a>
 		</nav>
 	</header>
 
@@ -84,7 +85,9 @@
 			morning? Bring it back from your terminal.
 		</p>
 		<p class="actions">
-			<a class="btn" href="#install">Install Ekko</a><a class="btn ghost" href="#try">Try it here</a
+			<a class="btn" href="#install">Install Ekko <Icon name="down" /></a><a
+				class="btn ghost"
+				href="#try">Try it here</a
 			>
 		</p>
 		<p class="small">Open source, written in Rust. Built for macOS and Linux.</p>
@@ -99,6 +102,16 @@
 		min-height: min(780px, 94svh);
 		display: flex;
 		flex-direction: column;
+		--fade-top: 0px;
+	}
+	/* The rings run past the bottom of the hero, so fade them into the next section. */
+	.hero::after {
+		content: '';
+		position: absolute;
+		inset: auto 0 0;
+		height: 200px;
+		background: linear-gradient(to bottom, transparent, var(--paper));
+		pointer-events: none;
 	}
 	.hero > .wrap {
 		position: relative;
@@ -121,6 +134,7 @@
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
+		gap: 4px;
 		padding: 0 12px;
 		font-weight: 600;
 		text-decoration: none;

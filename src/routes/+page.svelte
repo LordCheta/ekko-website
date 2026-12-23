@@ -2,6 +2,7 @@
 	import CodeBlock from '$lib/CodeBlock.svelte';
 	import Demo from '$lib/Demo.svelte';
 	import EchoField from '$lib/EchoField.svelte';
+	import Icon from '$lib/Icon.svelte';
 	import Hero from '$lib/Hero.svelte';
 	import Roadmap from '$lib/Roadmap.svelte';
 	import { REPO } from '$lib/site';
@@ -36,7 +37,7 @@
 		</div>
 	</section>
 
-	<section class="how">
+	<section class="how blend">
 		<EchoField dot="--paper" hot="--pink-200" rest={0.2} every={5.5} origin={[1, 0]} />
 		<div class="wrap">
 			<h2>Two small programs, no window to manage</h2>
@@ -73,14 +74,14 @@
 		</div>
 	</section>
 
-	<section class="know">
+	<section class="know blend">
 		<div class="wrap split">
 			<h2>Know this before you run it</h2>
 			<div>
 				<p>
-					<strong>Passwords are saved too.</strong> Ekko can’t yet tell a password manager’s copy
-					from any other text, and the history file isn’t encrypted. Stop <code>ekkod</code> while you
-					handle secrets.
+					<strong><Icon name="warning" /> Passwords are saved too.</strong> Ekko can’t yet tell a
+					password manager’s copy from any other text, and the history file isn’t encrypted. Stop
+					<code>ekkod</code> while you handle secrets.
 				</p>
 				<p>
 					<strong>It only handles text.</strong> Images and files are ignored, and Windows isn’t supported
@@ -90,14 +91,14 @@
 		</div>
 	</section>
 
-	<section class="road" id="roadmap">
+	<section class="road blend" id="roadmap">
 		<div class="wrap">
 			<h2>Next, it echoes to your other devices</h2>
 			<Roadmap />
 		</div>
 	</section>
 
-	<section class="install" id="install">
+	<section class="install blend" id="install">
 		<EchoField dot="--pink-200" hot="--pink-400" every={6} origin={[0, 1]} />
 		<div class="wrap split">
 			<div>
@@ -123,7 +124,7 @@
 	</section>
 </main>
 
-<footer>
+<footer class="blend">
 	<div class="wrap">
 		<span class="logo">ekko</span>
 		<p>
@@ -131,13 +132,15 @@
 				>How it’s designed</a
 			><a href="{REPO}/issues">Report a problem</a>
 		</p>
-		<p>MIT licensed. Made by <a href="https://github.com/LordCheta">Cheta</a>.</p>
+		<p>MIT licensed. Made by <a href="https://portfolio.chxta.workers.dev/">Cheta</a>.</p>
 	</div>
 </footer>
 
 <style>
 	.how {
-		background: var(--pink);
+		--from: var(--paper);
+		--via: var(--pink-300);
+		--bg: var(--pink);
 		color: #fff;
 	}
 	.pair {
@@ -166,11 +169,20 @@
 	}
 
 	.know {
-		background: var(--pink-100);
-		padding-block: clamp(44px, 6vw, 80px);
+		--from: var(--pink);
+		--via: var(--pink-300);
+		--bg: var(--pink-100);
+		padding-bottom: 24px;
+	}
+	.road {
+		--strip: 140px;
+		--from: var(--pink-100);
+		--bg: var(--paper);
 	}
 	.install {
-		background: var(--ink);
+		--from: var(--paper);
+		--via: var(--pink-400);
+		--bg: var(--ink);
 		color: #fff;
 	}
 	.install :global(:focus-visible) {
@@ -183,8 +195,10 @@
 		color: var(--pink-300);
 	}
 	footer {
-		background: var(--signal);
-		padding-block: 36px;
+		--from: var(--ink);
+		--via: #14806b;
+		--bg: var(--signal);
+		padding-bottom: 36px;
 	}
 	footer .wrap {
 		display: flex;
