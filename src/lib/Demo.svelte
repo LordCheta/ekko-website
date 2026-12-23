@@ -16,7 +16,7 @@
 	let now = $state(Date.now());
 	let history = $state<Entry[]>([
 		{ id: 3, text: 'Meet by the north entrance at 6', at: Date.now() - 4 * MINUTE },
-		{ id: 2, text: '#4cc7c1', at: Date.now() - 38 * MINUTE },
+		{ id: 2, text: '#3a4fd1', at: Date.now() - 38 * MINUTE },
 		{ id: 1, text: 'ssh deploy@staging.example.com', at: Date.now() - 180 * MINUTE }
 	]);
 	let note = $state('Newest first. Restoring an entry puts it back on the clipboard.');
@@ -93,7 +93,7 @@
 					bind:value={own}
 					bind:this={input}
 				/>
-				<button class="btn teal">Copy</button>
+				<button class="btn">Copy</button>
 			</div>
 		</form>
 	</div>
@@ -123,7 +123,7 @@
 		margin-top: 36px;
 	}
 	.desk {
-		background: linear-gradient(135deg, var(--blush), #eeebfa 55%, var(--mist));
+		background: var(--stone);
 		border-radius: 24px;
 		padding: clamp(18px, 2.4vw, 32px);
 	}
@@ -137,7 +137,7 @@
 		align-items: center;
 		gap: 14px;
 		padding-block: 12px;
-		border-bottom: 1.5px solid #d9c9ea;
+		border-bottom: 1.5px solid var(--stone-300);
 	}
 	.desk li span {
 		flex: 1;
@@ -160,36 +160,36 @@
 		flex: 1;
 		min-height: 48px;
 		padding: 0 14px;
-		border: 2px solid var(--deep);
+		border: 2px solid var(--graphite);
 		border-radius: 14px;
 		background: #fff;
-		color: var(--deep);
+		color: var(--graphite);
 		font:
 			16px 'Instrument Sans',
 			system-ui,
 			sans-serif;
 	}
 	input::placeholder {
-		color: #567184;
+		color: var(--stone-600);
 	}
 	.term {
 		display: flex;
 		flex-direction: column;
-		background: var(--deep);
+		background: var(--graphite);
 		color: #fff;
 		border-radius: 24px;
 		padding: clamp(18px, 2.4vw, 32px);
 		min-height: 440px;
 	}
 	.term :focus-visible {
-		outline-color: var(--pink);
+		outline-color: var(--indigo-300);
 	}
 	.cmd {
 		font: 600 17px var(--mono);
 	}
 	.cmd::before {
 		content: '$ ';
-		color: var(--pink);
+		color: var(--coral);
 	}
 	.log {
 		list-style: none;
@@ -210,15 +210,15 @@
 	}
 	@keyframes land {
 		from {
-			background: #3d6f8c;
+			background: var(--graphite-800);
 		}
 	}
 	.log b {
-		color: var(--teal);
+		color: var(--indigo-300);
 		text-align: right;
 	}
 	.log time {
-		color: #b3cfe0;
+		color: var(--stone-300);
 	}
 	.log span {
 		overflow: hidden;
@@ -231,7 +231,7 @@
 		border: 0;
 		border-radius: 10px;
 		background: none;
-		color: var(--petal);
+		color: var(--coral-300);
 		font:
 			600 15px 'Instrument Sans',
 			system-ui,
@@ -239,13 +239,13 @@
 		cursor: pointer;
 	}
 	.log button:hover {
-		background: var(--pink);
-		color: var(--deep);
+		background: var(--coral);
+		color: var(--graphite);
 	}
 	.note {
 		margin: 18px 0 0;
 		font-size: 15px;
-		color: #cfe2ec;
+		color: var(--stone);
 	}
 	@media (max-width: 860px) {
 		.demo {

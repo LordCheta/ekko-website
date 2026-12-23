@@ -23,7 +23,7 @@
 		margin-bottom: 26px;
 		padding: 8px 8px 8px 20px;
 		border-radius: 16px;
-		background: var(--panel);
+		background: var(--graphite-800);
 	}
 	pre {
 		flex: 1;
@@ -31,7 +31,7 @@
 		padding-block: 11px;
 		overflow-x: auto;
 		scrollbar-width: thin;
-		scrollbar-color: var(--teal) transparent;
+		scrollbar-color: var(--stone-300) transparent;
 	}
 	pre code {
 		font-size: 15px;
@@ -44,8 +44,8 @@
 		min-height: 44px;
 		border: 0;
 		border-radius: 10px;
-		background: var(--pink);
-		color: var(--deep);
+		background: var(--coral);
+		color: var(--graphite);
 		font:
 			600 15px 'Instrument Sans',
 			system-ui,

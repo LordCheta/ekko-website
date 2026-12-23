@@ -50,13 +50,23 @@
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		border-radius: 24px;
-		background: linear-gradient(var(--flow, 270deg), var(--blend));
 		overflow: hidden;
 	}
 	li {
 		display: flex;
 		flex-direction: column;
 		padding: 28px clamp(18px, 2vw, 28px);
+		background: var(--stone);
+	}
+	/* Color follows status: shipped, next, then planned. */
+	li:nth-child(1) {
+		background: var(--sage-300);
+	}
+	li:nth-child(2) {
+		background: var(--indigo-200);
+	}
+	li:nth-child(4) {
+		background: var(--stone-100);
 	}
 	b {
 		font-size: 30px;
@@ -74,7 +84,6 @@
 	}
 	@media (max-width: 560px) {
 		ol {
-			--flow: 0deg;
 			grid-template-columns: minmax(0, 1fr);
 		}
 		b {

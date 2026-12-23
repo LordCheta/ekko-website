@@ -25,7 +25,7 @@ npm run dev
 | `src/lib/Demo.svelte`      | The interactive history demo                   |
 | `src/lib/Roadmap.svelte`   | Release list and statuses                      |
 | `src/lib/CodeBlock.svelte` | Commands with a copy button                    |
-| `src/app.css`              | Pink and teal palette, type and shared styles  |
+| `src/app.css`              | Color palette, type and shared styles          |
 
 ## Deploy
 

@@ -133,7 +133,8 @@
 
 <style>
 	.how {
-		background: linear-gradient(120deg, var(--teal), var(--aqua) 50%, var(--sky));
+		background: var(--indigo);
+		color: #fff;
 	}
 	.pair {
 		display: grid;
@@ -161,25 +162,24 @@
 	}
 
 	.know {
-		background: linear-gradient(100deg, #e9eefb, var(--blush));
+		background: var(--amber-100);
 		padding-block: clamp(44px, 6vw, 80px);
 	}
 	.install {
-		background: var(--deep);
+		background: var(--graphite);
 		color: #fff;
 	}
-	.install :global(:focus-visible),
-	footer :global(:focus-visible) {
-		outline-color: var(--teal);
+	.install :global(:focus-visible) {
+		outline-color: var(--indigo-300);
 	}
 	.install h3 {
 		font-size: 17px;
 	}
 	.install .lead a {
-		color: var(--petal);
+		color: var(--coral-300);
 	}
 	footer {
-		background: linear-gradient(90deg, var(--blend));
+		background: var(--stone);
 		padding-block: 36px;
 	}
 	footer .wrap {
