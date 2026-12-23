@@ -3,11 +3,11 @@
 
 	// Outermost first, so the smaller rings paint on top.
 	const rings = [
-		{ fill: 'var(--orchid)', scale: 3.5 },
-		{ fill: 'var(--lilac)', scale: 2.8 },
-		{ fill: 'var(--sky)', scale: 2.2 },
-		{ fill: 'var(--aqua)', scale: 1.7 },
-		{ fill: 'var(--teal)', scale: 1.28 }
+		{ fill: 'var(--indigo-100)', scale: 3.5 },
+		{ fill: 'var(--indigo-200)', scale: 2.8 },
+		{ fill: 'var(--indigo-300)', scale: 2.2 },
+		{ fill: 'var(--indigo-400)', scale: 1.7 },
+		{ fill: 'var(--indigo)', scale: 1.28 }
 	];
 </script>
 
@@ -45,18 +45,18 @@
 			width="176"
 			height="226"
 			rx="16"
-			fill="var(--deep)"
+			fill="var(--graphite)"
 			opacity=".22"
 			transform="translate(9 11)"
 		/>
 		<rect x="-88" y="-104" width="176" height="226" rx="16" fill="#fff" />
 		<g fill="none" stroke-width="13" stroke-linecap="round">
-			<path stroke="var(--deep)" d="M-58-52H46M-58-18H56" />
-			<path stroke="var(--pink)" d="M-58 16H14" />
-			<path stroke="#c9dbe8" d="M-58 50H50M-58 84H-4" />
+			<path stroke="var(--graphite)" d="M-58-52H46M-58-18H56" />
+			<path stroke="var(--coral)" d="M-58 16H14" />
+			<path stroke="var(--stone)" d="M-58 50H50M-58 84H-4" />
 		</g>
-		<rect x="-54" y="-142" width="108" height="56" rx="18" fill="var(--deep)" />
-		<rect x="-34" y="-130" width="68" height="9" rx="4.5" fill="var(--teal)" />
+		<rect x="-54" y="-142" width="108" height="56" rx="18" fill="var(--graphite)" />
+		<rect x="-34" y="-130" width="68" height="9" rx="4.5" fill="var(--coral)" />
 	</svg>
 
 	<div class="wrap pitch">
@@ -76,7 +76,6 @@
 <style>
 	.hero {
 		position: relative;
-		background: linear-gradient(100deg, var(--pink) 30%, #ef94c6);
 		overflow: hidden;
 		min-height: min(780px, 94svh);
 		display: flex;
@@ -109,7 +108,7 @@
 		border-radius: 10px;
 	}
 	nav a:hover {
-		background: var(--deep);
+		background: var(--graphite);
 		color: #fff;
 	}
 	.pitch {

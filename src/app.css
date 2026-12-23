@@ -1,18 +1,24 @@
 :root {
 	color-scheme: light;
-	/* One ramp from pink to teal. Mixed directly the two go gray, so they meet through lilac and blue. */
-	--pink: #f787b7;
-	--orchid: #e79fd3;
-	--lilac: #cbade6;
-	--sky: #a6bdea;
-	--aqua: #7dcbdd;
-	--teal: #4cc7c1;
-	--blend: var(--pink), var(--orchid), var(--lilac), var(--sky), var(--aqua), var(--teal);
-	--blush: #fdeaf4;
-	--mist: #e2f5f6;
-	--deep: #12303f;
-	--panel: #1f4658;
-	--petal: #ffa9cf;
+	/* Neutrals: canvas, surface, ink */
+	--paper: #f3f1ec;
+	--stone-100: #efebe2;
+	--stone: #dad6cd;
+	--stone-300: #c1bdb5;
+	--stone-600: #6f6b63;
+	--graphite-800: #3b3a38;
+	--graphite: #1f1e1c;
+	/* Primary, and the tints its echo fades through */
+	--indigo-100: #e4ebfe;
+	--indigo-200: #c9d6fe;
+	--indigo-300: #a5bbff;
+	--indigo-400: #7e9aff;
+	--indigo: #3a4fd1;
+	/* Accent, warning, success */
+	--coral-300: #ffa28c;
+	--coral: #e2664b;
+	--amber-100: #ffe7c7;
+	--sage-300: #aec6ab;
 	--display: Unbounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
 	--mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
 }
@@ -25,8 +31,8 @@ html {
 }
 body {
 	margin: 0;
-	background: #fff;
-	color: var(--deep);
+	background: var(--paper);
+	color: var(--graphite);
 	font:
 		17px/1.55 'Instrument Sans',
 		system-ui,
@@ -86,7 +92,7 @@ section {
 	font-size: 15px;
 }
 :focus-visible {
-	outline: 3px solid var(--deep);
+	outline: 3px solid var(--graphite);
 	outline-offset: 3px;
 	border-radius: 6px;
 }
@@ -108,9 +114,9 @@ section {
 	justify-content: center;
 	min-height: 48px;
 	padding: 0 24px;
-	border: 2px solid var(--deep);
+	border: 2px solid var(--indigo);
 	border-radius: 14px;
-	background: var(--deep);
+	background: var(--indigo);
 	color: #fff;
 	font:
 		600 16px 'Instrument Sans',
@@ -124,13 +130,9 @@ section {
 	transform: translateY(-2px);
 }
 .ghost {
+	border-color: var(--graphite);
 	background: transparent;
-	color: var(--deep);
-}
-.teal {
-	background: var(--teal);
-	border-color: var(--teal);
-	color: var(--deep);
+	color: var(--graphite);
 }
 .logo {
 	font-size: 27px;
