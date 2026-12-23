@@ -1,6 +1,7 @@
 <script lang="ts">
 	import CodeBlock from '$lib/CodeBlock.svelte';
 	import Demo from '$lib/Demo.svelte';
+	import EchoField from '$lib/EchoField.svelte';
 	import Hero from '$lib/Hero.svelte';
 	import Roadmap from '$lib/Roadmap.svelte';
 	import { REPO } from '$lib/site';
@@ -25,6 +26,7 @@
 
 <main id="main">
 	<section class="try" id="try">
+		<EchoField dot="--ink" hot="--pink-400" every={5.5} origin={[1, 0]} />
 		<div class="wrap">
 			<h2>Copy something and watch it land</h2>
 			<p class="lead">
@@ -35,6 +37,7 @@
 	</section>
 
 	<section class="how">
+		<EchoField dot="--paper" hot="--pink-200" rest={0.2} every={5.5} origin={[1, 0]} />
 		<div class="wrap">
 			<h2>Two small programs, no window to manage</h2>
 			<div class="pair">
@@ -95,6 +98,7 @@
 	</section>
 
 	<section class="install" id="install">
+		<EchoField dot="--pink-200" hot="--pink-400" every={6} origin={[0, 1]} />
 		<div class="wrap split">
 			<div>
 				<h2>Install it, start it, copy something</h2>

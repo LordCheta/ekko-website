@@ -77,6 +77,8 @@ code {
 	overflow-wrap: anywhere;
 }
 section {
+	position: relative;
+	isolation: isolate;
 	padding-block: clamp(56px, 8vw, 112px);
 }
 .lead {
