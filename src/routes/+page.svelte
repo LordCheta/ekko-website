@@ -1,0 +1,211 @@
+<script lang="ts">
+	import CodeBlock from '$lib/CodeBlock.svelte';
+	import Demo from '$lib/Demo.svelte';
+	import Hero from '$lib/Hero.svelte';
+	import Roadmap from '$lib/Roadmap.svelte';
+	import { REPO } from '$lib/site';
+
+	const installCommand = `cargo install \\\n  --git ${REPO} \\\n  ekkod ekko-cli`;
+</script>
+
+<svelte:head>
+	<title>Ekko clipboard history</title>
+	<meta
+		name="description"
+		content="Ekko is a small open-source clipboard tool written in Rust. It remembers the text you copy, so you can bring it back from the command line."
+	/>
+	<meta property="og:title" content="Ekko" />
+	<meta property="og:description" content="Everything you copied, one command away." />
+	<meta property="og:type" content="website" />
+</svelte:head>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<Hero />
+
+<main id="main">
+	<section class="try" id="try">
+		<div class="wrap">
+			<h2>Copy something and watch it land</h2>
+			<p class="lead">
+				This is a small simulation of the real thing. Copy a few of these, then restore an old one.
+			</p>
+			<Demo />
+		</div>
+	</section>
+
+	<section class="how">
+		<div class="wrap">
+			<h2>Two small programs, no window to manage</h2>
+			<div class="pair">
+				<div>
+					<h3><code>ekkod</code> listens</h3>
+					<p>
+						The daemon checks your clipboard four times a second and saves each new piece of text to
+						a SQLite file that only your user account can open.
+					</p>
+				</div>
+				<div>
+					<h3><code>ekko</code> answers</h3>
+					<p>
+						The command line tool talks to the daemon over a private local socket. Nothing leaves
+						your machine, and there is no account to make.
+					</p>
+				</div>
+			</div>
+			<dl>
+				<div>
+					<dt>1,000</dt>
+					<dd>recent copies kept, or as many as you set with <code>--keep</code></dd>
+				</div>
+				<div>
+					<dt>250 ms</dt>
+					<dd>between checks, so a copy is saved almost as you make it</dd>
+				</div>
+				<div>
+					<dt>1 MB</dt>
+					<dd>limit per copy, so one huge paste can’t swamp your history</dd>
+				</div>
+			</dl>
+		</div>
+	</section>
+
+	<section class="know">
+		<div class="wrap split">
+			<h2>Know this before you run it</h2>
+			<div>
+				<p>
+					<strong>Passwords are saved too.</strong> Ekko can’t yet tell a password manager’s copy
+					from any other text, and the history file isn’t encrypted. Stop <code>ekkod</code> while you
+					handle secrets.
+				</p>
+				<p>
+					<strong>It only handles text.</strong> Images and files are ignored, and Windows isn’t supported
+					yet.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="road" id="roadmap">
+		<div class="wrap">
+			<h2>Next, it echoes to your other devices</h2>
+			<Roadmap />
+		</div>
+	</section>
+
+	<section class="install" id="install">
+		<div class="wrap split">
+			<div>
+				<h2>Install it, start it, copy something</h2>
+				<p class="lead">
+					You need <a href="https://rustup.rs">Rust</a> installed. The first build takes a minute or so.
+				</p>
+			</div>
+			<div>
+				<h3>Build it from source</h3>
+				<CodeBlock code={installCommand} />
+				<h3>Start the daemon</h3>
+				<CodeBlock code="ekkod &" />
+				<h3>Copy some text anywhere, then look back</h3>
+				<CodeBlock code="ekko history" />
+				<p>
+					Then <code>ekko restore 3</code> puts entry 3 back on your clipboard, and
+					<code>ekko status</code>
+					tells you the daemon is alive. Add <code>--json</code> to any of them for scripts.
+				</p>
+			</div>
+		</div>
+	</section>
+</main>
+
+<footer>
+	<div class="wrap">
+		<span class="logo">ekko</span>
+		<p>
+			<a href={REPO}>Source code</a><a href="{REPO}/blob/main/docs/ARCHITECTURE.md"
+				>How it’s designed</a
+			><a href="{REPO}/issues">Report a problem</a>
+		</p>
+		<p>MIT licensed. Made by <a href="https://github.com/LordCheta">Cheta</a>.</p>
+	</div>
+</footer>
+
+<style>
+	.how {
+		background: var(--teal);
+	}
+	.pair {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 24px clamp(32px, 6vw, 88px);
+		margin-top: 32px;
+	}
+	.pair h3 {
+		font-size: 24px;
+	}
+	dl {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 32px clamp(24px, 4vw, 56px);
+		margin: clamp(36px, 5vw, 64px) 0 0;
+	}
+	dt {
+		font-size: clamp(34px, 4.6vw, 62px);
+		line-height: 1.1;
+		white-space: nowrap;
+	}
+	dd {
+		margin: 8px 0 0;
+		max-width: 30ch;
+	}
+
+	.know {
+		background: var(--blush);
+		padding-block: clamp(44px, 6vw, 80px);
+	}
+	.install {
+		background: var(--deep);
+		color: #fff;
+	}
+	.install :global(:focus-visible),
+	footer :global(:focus-visible) {
+		outline-color: var(--teal);
+	}
+	.install h3 {
+		font-size: 17px;
+	}
+	.install .lead a {
+		color: #ff9cc3;
+	}
+	footer {
+		background: var(--pink);
+		padding-block: 36px;
+	}
+	footer .wrap {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px 32px;
+	}
+	footer p {
+		margin: 0;
+	}
+	footer p a + a {
+		margin-left: 22px;
+	}
+	@media (max-width: 860px) {
+		.pair {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	@media (max-width: 560px) {
+		dl {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		footer p a + a {
+			margin-left: 16px;
+		}
+	}
+</style>
